@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b27">
+  <title>PHYTO-SENTINEL | Plant Health Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✳</div><div><b>PHYTO-SENTINEL</b><small>SMART AGRICULTURE</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#crops">♧ <span>Crop monitoring</span></a>
+      <a class="nav" href="#ai">◈ <span>AI analysis</span></a>
+      <a class="nav" href="#power">☼ <span>Solar power</span></a>
+      <a class="nav" href="#alerts">⚑ <span>Alerts</span></a>
+      <div class="sidebar-bottom"><span class="live-dot"></span><span id="connectionText">Waiting for device</span><small>LOCAL NETWORK</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">FIELD MONITORING / DASHBOARD</div><h1>Plant health overview</h1><p class="sub">Monitor crops, environment and system health in one place.</p></div><div class="top-actions"><span class="network-pill"><i></i> Local Wi-Fi</span><button id="refreshBtn" class="refresh">↻ Refresh</button></div></header>
+      <section id="overview" class="metrics">
+        <article class="metric"><div class="metric-top"><span>Ambient temperature</span><b>℃</b></div><strong id="temperature">—</strong><small>DHT22 sensor</small></article>
+        <article class="metric"><div class="metric-top"><span>Air humidity</span><b>◌</b></div><strong id="humidity">—</strong><small>DHT22 sensor</small></article>
+        <article class="metric"><div class="metric-top"><span>Battery level</span><b>▰</b></div><strong id="battery">—</strong><small>Rechargeable battery</small></article>
+        <article class="metric"><div class="metric-top"><span>Active crop nodes</span><b>♧</b></div><strong id="activeNodes">0 / 3</strong><small>Rice · Tomato · Chilli</small></article>
+      </section>
+      <section id="crops" class="section">
+        <div class="section-heading"><div><div class="eyebrow">INDIVIDUAL PLANT MONITORING</div><h2>Crop status</h2></div><span class="muted" id="lastUpdated">No telemetry received yet</span></div>
+        <div class="crop-grid">
+          <article class="crop-card"><div class="crop-head"><div class="crop-icon rice">🌾</div><div><h3>Rice</h3><small>Soil sensor 01</small></div><span class="status uncertain" id="riceStatus">UNCERTAIN</span></div><div class="moisture-line"><span>Soil moisture</span><b id="riceMoisture">—</b></div><div class="progress"><i id="riceBar"></i></div><div class="crop-foot"><span>AI assessment</span><b id="riceAI">Awaiting data</b></div></article>
+          <article class="crop-card"><div class="crop-head"><div class="crop-icon tomato">🍅</div><div><h3>Tomato</h3><small>Soil sensor 02</small></div><span class="status uncertain" id="tomatoStatus">UNCERTAIN</span></div><div class="moisture-line"><span>Soil moisture</span><b id="tomatoMoisture">—</b></div><div class="progress"><i id="tomatoBar"></i></div><div class="crop-foot"><span>AI assessment</span><b id="tomatoAI">Awaiting data</b></div></article>
+          <article class="crop-card"><div class="crop-head"><div class="crop-icon chilli">🌶️</div><div><h3>Chilli</h3><small>Soil sensor 03</small></div><span class="status uncertain" id="chilliStatus">UNCERTAIN</span></div><div class="moisture-line"><span>Soil moisture</span><b id="chilliMoisture">—</b></div><div class="progress"><i id="chilliBar"></i></div><div class="crop-foot"><span>AI assessment</span><b id="chilliAI">Awaiting data</b></div></article>
+        </div>
+      </section>
+      <section class="lower-grid">
+        <article class="panel" id="ai"><div class="section-heading"><div><div class="eyebrow">EDGE INTELLIGENCE</div><h2>AI analysis pipeline</h2></div><span class="tag">ON-DEVICE</span></div><div class="pipeline"><div><b>01</b><span><strong>Isolation Forest</strong><small>Sensor anomaly detection</small></span><em class="pipeline-state">Telemetry input</em></div><div><b>02</b><span><strong>MobileNetV3Small</strong><small>Plant image classification</small></span><em class="pipeline-state">Image input</em></div><div><b>03</b><span><strong>Decision fusion</strong><small>Combines sensor and image evidence</small></span><em class="pipeline-state">Final assessment</em></div></div><p class="note">An anomaly is an unusual growing condition, not a confirmed disease diagnosis. Uncertain results should be checked manually.</p></article>
+        <article class="panel" id="power"><div class="section-heading"><div><div class="eyebrow">ENERGY MANAGEMENT</div><h2>Solar power</h2></div><span class="sun">☼</span></div><div class="power-reading"><strong id="solarVoltage">—</strong><span>Solar voltage</span></div><div class="power-row"><span>Battery charge</span><b id="batteryPower">—</b></div><div class="power-row"><span>Power subsystem</span><b id="powerState">Awaiting data</b></div><div class="power-row"><span>Solar autonomy</span><b>Designed for off-grid use</b></div></article>
+      </section>
+      <section class="section panel" id="alerts"><div class="section-heading"><div><div class="eyebrow">ATTENTION REQUIRED</div><h2>Recent alerts</h2></div><span class="tag" id="alertCount">0 ALERTS</span></div><div id="alertList" class="empty-state">No alerts received. Device telemetry will appear here.</div></section>
+      <footer>PHYTO-SENTINEL <span>LOCAL-FIRST · EDGE AI · SOLAR POWER</span><span id="serverStatus">Connecting to local server…</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
